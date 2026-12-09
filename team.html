@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="salisbury-crags">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team · AI Safety Hub Edinburgh</title>
+  <meta name="description" content="The organisers of AI Safety Hub Edinburgh (AISHEd).">
+  <meta name="theme-color" content="#D9BDBA">
+  <link rel="icon" href="assets/logo/shed-icon.png" type="image/png">
+
+  <link rel="preload" href="assets/fonts/open-sauce.one-light.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/palette.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="subpage">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Cameron's Ben Ledi behind the whole page. It is taller than the screen
+       and scrolls slower than the page (js/parallax.js), so its sky shows at
+       the top and the fields at the bottom. -->
+  <div class="page-painting page-painting--parallax" data-over="0.85" style="--ratio: 0.9734">
+    <div class="page-painting__layer"><img src="assets/paintings/cameron-ben-ledi.jpg" alt="Painting of Ben Ledi: a pale, snow-capped peak above purple hills and russet, gold and green fields, seen between bare silver birches." width="1920" height="1869"></div>
+  </div>
+
+  <!-- The same live field and grain as the home page. -->
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
+  <svg class="grain" aria-hidden="true" focusable="false">
+    <filter id="grain-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-noise)"/>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="AISHED, home">
+        <!-- Inline so it takes the header’s text colour -->
+        <svg viewBox="81 202 996 754" width="46" height="35" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M696.14,860.16 L579.16,746.72 L462.18,860.16Z M725.14,605.22 L608.17,718.66 L725.14,832.10Z M433.17,605.22 L433.17,832.10 L550.15,718.66Z M462.18,577.15 L579.16,690.59 L696.14,577.15Z M82.95,421.74 L81.54,425.04 L81.30,427.63 L81.07,427.87 L81.07,504.99 L82.01,509.23 L83.90,512.53 L85.78,514.42 L87.43,515.60 L90.97,517.02 L95.22,517.25 L95.45,517.02 L97.10,517.02 L99.23,516.31 L165.73,487.06 L167.38,487.06 L167.62,486.83 L169.74,487.06 L172.10,488.01 L174.46,490.13 L175.40,491.55 L176.11,493.90 L176.11,944.12 L176.58,946.48 L178.00,949.78 L178.94,951.20 L180.83,953.08 L182.24,954.03 L186.25,955.68 L187.90,955.68 L188.14,955.91 L969.95,955.91 L970.18,955.68 L972.78,955.44 L975.61,954.26 L977.26,953.08 L979.14,951.20 L981.03,947.90 L981.97,944.12 L981.97,493.90 L982.68,491.55 L983.62,490.13 L985.98,488.01 L988.34,487.06 L989.99,487.06 L990.23,486.83 L992.35,487.06 L1058.86,516.31 L1060.98,517.02 L1065.23,517.25 L1065.46,517.02 L1067.11,517.02 L1069.23,516.31 L1072.06,514.66 L1074.19,512.53 L1075.13,511.12 L1076.55,507.82 L1076.78,505.22 L1077.02,504.99 L1077.02,427.87 L1076.78,427.63 L1076.55,425.04 L1075.13,421.74 L1074.19,420.32 L1072.30,418.43 L1070.65,417.26 L1050.60,408.53 L1048.95,407.59 L1046.83,406.88 L1043.06,404.99 L1040.93,404.28 L1037.16,402.40 L1035.04,401.69 L1031.26,399.80 L1029.14,399.10 L1025.37,397.21 L1023.25,396.50 L1019.47,394.61 L1017.35,393.91 L1013.58,392.02 L1011.45,391.31 L1007.68,389.43 L1005.56,388.72 L1001.78,386.83 L999.66,386.12 L995.89,384.24 L993.77,383.53 L989.99,381.64 L987.87,380.94 L984.10,379.05 L981.97,378.34 L978.20,376.46 L976.08,375.75 L972.30,373.86 L970.18,373.15 L966.41,371.27 L964.29,370.56 L960.51,368.67 L958.39,367.97 L954.62,366.08 L952.49,365.37 L948.72,363.48 L946.60,362.78 L942.82,360.89 L940.70,360.18 L936.93,358.30 L934.81,357.59 L931.03,355.70 L928.91,354.99 L925.14,353.11 L923.01,352.40 L919.24,350.51 L917.12,349.81 L913.34,347.92 L911.22,347.21 L907.45,345.32 L905.33,344.62 L901.55,342.73 L899.43,342.02 L895.66,340.14 L893.53,339.43 L889.76,337.54 L887.64,336.83 L883.86,334.95 L881.74,334.24 L877.97,332.35 L875.85,331.65 L872.07,329.76 L869.95,329.05 L866.18,327.16 L864.05,326.46 L860.28,324.57 L858.16,323.86 L854.38,321.98 L852.26,321.27 L848.49,319.38 L846.37,318.67 L842.59,316.79 L840.47,316.08 L836.70,314.19 L834.57,313.49 L830.80,311.60 L828.68,310.89 L824.90,309.01 L822.78,308.30 L819.01,306.41 L816.89,305.70 L813.11,303.82 L810.99,303.11 L807.22,301.22 L805.09,300.51 L801.32,298.63 L799.20,297.92 L795.42,296.03 L793.30,295.33 L789.53,293.44 L787.41,292.73 L783.63,290.85 L781.51,290.14 L777.74,288.25 L775.61,287.54 L771.84,285.66 L769.72,284.95 L765.94,283.06 L763.82,282.36 L760.05,280.47 L757.93,279.76 L754.15,277.87 L752.03,277.17 L748.26,275.28 L746.13,274.57 L742.36,272.69 L740.24,271.98 L736.46,270.09 L734.34,269.38 L730.57,267.50 L728.45,266.79 L724.67,264.90 L722.55,264.20 L718.78,262.31 L716.65,261.60 L712.88,259.71 L710.76,259.01 L706.98,257.12 L704.86,256.41 L701.09,254.53 L698.97,253.82 L695.19,251.93 L693.07,251.22 L689.30,249.34 L687.17,248.63 L683.40,246.74 L681.28,246.04 L677.50,244.15 L675.38,243.44 L671.61,241.55 L669.49,240.85 L665.71,238.96 L663.59,238.25 L659.82,236.37 L657.69,235.66 L653.92,233.77 L651.80,233.06 L648.02,231.18 L645.90,230.47 L642.13,228.58 L640.01,227.88 L636.23,225.99 L634.11,225.28 L630.34,223.40 L628.21,222.69 L624.44,220.80 L622.32,220.09 L618.54,218.21 L616.42,217.50 L612.65,215.61 L610.53,214.90 L606.75,213.02 L604.63,212.31 L600.86,210.42 L598.73,209.72 L594.96,207.83 L592.84,207.12 L589.06,205.24 L586.94,204.53 L585.29,203.58 L581.99,202.41 L577.98,202.17 L577.74,202.41 L576.09,202.41 L570.67,204.53 L566.90,206.41 L564.77,207.12 L561.00,209.01 L558.88,209.72 L555.10,211.60 L552.98,212.31 L549.21,214.20 L547.09,214.90 L543.31,216.79 L541.19,217.50 L537.42,219.39 L519.73,226.93 L513.83,229.76 L511.71,230.47 L507.94,232.36 L505.81,233.06 L502.04,234.95 L499.92,235.66 L496.14,237.55 L494.02,238.25 L490.25,240.14 L488.13,240.85 L484.35,242.73 L482.23,243.44 L478.46,245.33 L476.33,246.04 L472.56,247.92 L470.44,248.63 L466.66,250.52 L464.54,251.22 L460.77,253.11 L458.65,253.82 L454.87,255.71 L452.75,256.41 L448.98,258.30 L446.85,259.01 L443.08,260.89 L440.96,261.60 L437.18,263.49 L435.06,264.20 L431.29,266.08 L429.17,266.79 L425.39,268.68 L423.27,269.38 L419.50,271.27 L417.37,271.98 L413.60,273.86 L401.81,278.82 L395.91,281.65 L393.79,282.36 L390.02,284.24 L387.89,284.95 L384.12,286.84 L382.00,287.54 L378.22,289.43 L376.10,290.14 L372.33,292.02 L370.21,292.73 L366.43,294.62 L364.31,295.33 L360.54,297.21 L358.41,297.92 L354.64,299.81 L352.52,300.51 L348.74,302.40 L346.62,303.11 L342.85,305.00 L340.73,305.70 L336.95,307.59 L334.83,308.30 L331.06,310.18 L328.93,310.89 L325.16,312.78 L323.04,313.49 L319.26,315.37 L317.14,316.08 L313.37,317.97 L311.25,318.67 L307.47,320.56 L305.35,321.27 L301.58,323.16 L299.45,323.86 L295.68,325.75 L293.56,326.46 L289.78,328.34 L287.66,329.05 L283.89,330.94 L281.77,331.65 L277.99,333.53 L275.87,334.24 L272.10,336.13 L269.97,336.83 L266.20,338.72 L264.08,339.43 L260.30,341.32 L258.18,342.02 L254.41,343.91 L252.29,344.62 L248.51,346.50 L246.39,347.21 L242.62,349.10 L240.49,349.81 L236.72,351.69 L234.60,352.40 L230.82,354.29 L228.70,354.99 L224.93,356.88 L222.81,357.59 L219.03,359.47 L216.91,360.18 L213.14,362.07 L211.01,362.78 L207.24,364.66 L205.12,365.37 L201.34,367.26 L199.22,367.97 L195.45,369.85 L193.33,370.56 L189.55,372.45 L187.43,373.15 L183.66,375.04 L181.53,375.75 L177.76,377.63 L175.64,378.34 L171.86,380.23 L169.74,380.94 L165.97,382.82 L163.85,383.53 L160.07,385.42 L157.95,386.12 L154.18,388.01 L152.05,388.72 L148.28,390.61 L146.16,391.31 L142.38,393.20 L140.26,393.91 L136.49,395.79 L134.37,396.50 L130.59,398.39 L128.47,399.10 L124.70,400.98 L122.57,401.69 L118.80,403.58 L116.68,404.28 L112.90,406.17 L93.09,414.66 L86.73,417.73 L83.90,420.32Z M394.50,540.13 L396.86,538.01 L399.21,537.06 L400.86,537.06 L401.10,536.83 L757.22,536.83 L757.45,537.06 L759.11,537.06 L762.17,538.48 L763.82,540.13 L764.77,541.54 L765.47,543.90 L765.47,893.42 L764.77,895.77 L763.82,897.19 L761.46,899.31 L759.11,900.26 L757.45,900.26 L757.22,900.49 L401.10,900.49 L400.86,900.26 L399.21,900.26 L396.15,898.84 L394.50,897.19 L393.55,895.77 L392.85,893.42 L392.85,543.90 L393.55,541.54Z"/></svg>
+        <span>AISHED</span>
+      </a>
+      <!-- Phones: the links fold into a menu behind this button (js/nav.js) -->
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="team.html" aria-current="page">Team</a>
+        <a href="events.html">Events</a>
+        <a href="projects.html">Projects</a>
+        <a class="btn btn--forest" href="https://discord.gg/aYUVxYRX5Q"><span class="nav__wide">Become a Member</span><span class="nav__narrow">Join Us</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" data-field="hutton craigleith hutton portobello craigleith hutton">
+      <div class="wrap column page-hero__body">
+        <h1>Team</h1>
+      </div>
+    </section>
+
+    <section class="band band--page" data-field="hutton craigleith hutton portobello craigleith hutton">
+      <div class="wrap column">
+        <!-- On a frosted panel, so the bios stay readable over the painting. -->
+        <ul class="team panel">
+          <li>
+            <h3>Adam <span class="team__role">Lead Organiser</span></h3>
+            <p>Adam is a first-year PhD student in the CDT in Designing Responsible NLP. He is interested in preventing the concentration of power resulting from AI, particularly by making open-weight LLMs safer.</p>
+          </li>
+          <li>
+            <h3>Dimitri <span class="team__role">Organiser</span></h3>
+            <p>Dimitri is a second-year Computer Science and Artificial Intelligence student interested in tackling AI misalignment, mechanistic interpretability, and human-centred AI.</p>
+          </li>
+          <li>
+            <h3>Bhavya <span class="team__role">Organiser</span></h3>
+            <p>Bhavya is a fourth-year undergrad student at the University of Edinburgh studying Computer Science and Mathematics, interested in the real-world harms of NLP systems and how governance can support sustainable AI development.</p>
+          </li>
+          <li>
+            <h3>Rachel <span class="team__role">Organiser</span></h3>
+            <p>Rachel is a Computer Science graduate from Durham, now based in Edinburgh. She is interested in preventing harms on humanity’s psychological, social and cognitive health, caused and facilitated by AI.</p>
+          </li>
+          <li>
+            <h3>Tinson <span class="team__role">Organiser</span></h3>
+            <p>Tinson holds a Master’s of Digital Policy from Canada. He is passionate about language games and complex systems. He is currently researching the pressures that cause language to drift in multi-agent systems.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="join" data-field="hutton craigleith hutton portobello craigleith hutton">
+    <div class="wrap site-footer__inner">
+      <ul class="footer-links" aria-label="Join us">
+        <li class="footer-links__primary"><a class="btn btn--forest" href="https://discord.gg/aYUVxYRX5Q">Join our Discord</a></li>
+        <li><a href="mailto:info@aished.org">Email us</a></li>
+        <li><a href="https://www.instagram.com/ai.shed/">Instagram</a></li>
+        <li><a href="https://airtable.com/app914QykXPFdsUMo/pagAwXLyWtlGmVQ1O/form">Newsletter</a></li>
+      </ul>
+      <p class="credits">Painting: D. Y. Cameron, <cite>Ben Ledi</cite> · Public domain</p>
+    </div>
+  </footer>
+
+  <script src="js/field.js" defer></script>
+  <script src="js/parallax.js" defer></script>
+  <script src="js/nav.js" defer></script>
+</body>
+</html>

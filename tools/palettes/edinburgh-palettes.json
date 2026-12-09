@@ -1,0 +1,356 @@
+{
+  "collection": "Edinburgh Palettes",
+  "sourceArtwork": "William Crozier, Edinburgh (from Salisbury Crags), c. 1927, merged with the AISHED brand",
+  "roles": [
+    "light",
+    "shadow",
+    "anchor",
+    "highlight",
+    "accent"
+  ],
+  "palettes": [
+    {
+      "id": "meadows",
+      "name": "Meadows",
+      "source": "Hillside grasses below the Crags, Holyrood Park lawns and the brand greens",
+      "base": "#CFE3C9",
+      "colors": {
+        "light": {
+          "name": "inverleith",
+          "token": "--edinburgh-inverleith",
+          "hex": "#CFE3C9",
+          "note": "Pale green: light blobs (Botanic Garden lawns)",
+          "from": "brand: sage"
+        },
+        "shadow": {
+          "name": "tartan",
+          "token": "--edinburgh-tartan",
+          "hex": "#4E5F25",
+          "note": "Deep olive: the green of a hunting tartan",
+          "from": "brand: olive"
+        },
+        "anchor": {
+          "name": "moss",
+          "token": "--edinburgh-moss",
+          "hex": "#5B7A46",
+          "note": "Mid green of the hillside grasses",
+          "from": "crozier"
+        },
+        "highlight": {
+          "name": "braid",
+          "token": "--edinburgh-braid",
+          "hex": "#8DAA7C",
+          "note": "Light field green (Braid Hills)",
+          "from": "brand: fern"
+        },
+        "accent": {
+          "name": "links",
+          "token": "--edinburgh-links",
+          "hex": "#26901E",
+          "note": "Logo disc green (Bruntsfield Links)",
+          "from": "brand: grass"
+        }
+      },
+      "support": [
+        {
+          "name": "holyrood",
+          "token": "--edinburgh-holyrood",
+          "hex": "#017744",
+          "note": "Logo ring green: buttons; 5.1:1 with harl text",
+          "from": "brand: forest"
+        }
+      ],
+      "blobs": [
+        {
+          "x": 82,
+          "y": 18,
+          "color": "#4E5F25",
+          "name": "tartan",
+          "size": 62
+        },
+        {
+          "x": 22,
+          "y": 72,
+          "color": "#5B7A46",
+          "name": "moss",
+          "size": 58
+        },
+        {
+          "x": 60,
+          "y": 85,
+          "color": "#8DAA7C",
+          "name": "braid",
+          "size": 55
+        }
+      ]
+    },
+    {
+      "id": "castle-rock",
+      "name": "Castle Rock",
+      "source": "Blue-grey shadows on the Castle and tenement roofs, haar off the Forth, the Saltire",
+      "base": "#D2D2D2",
+      "colors": {
+        "light": {
+          "name": "haar",
+          "token": "--edinburgh-haar",
+          "hex": "#D2D2D2",
+          "note": "Brand grey: page ground and nav bar",
+          "from": "brand: mist"
+        },
+        "shadow": {
+          "name": "kelpie",
+          "token": "--edinburgh-kelpie",
+          "hex": "#213261",
+          "note": "Brand dark blue: deep water",
+          "from": "brand: navy"
+        },
+        "anchor": {
+          "name": "loch",
+          "token": "--edinburgh-loch",
+          "hex": "#586C7C",
+          "note": "Grey-blue castle stone",
+          "from": "crozier, as the posts"
+        },
+        "highlight": {
+          "name": "firth",
+          "token": "--edinburgh-firth",
+          "hex": "#8FA1B0",
+          "note": "Pale blue-grey sky",
+          "from": "crozier, as the posts"
+        },
+        "accent": {
+          "name": "saltire",
+          "token": "--edinburgh-saltire",
+          "hex": "#005EB8",
+          "note": "Scotland flag blue: focus ring",
+          "from": "brand: saltire"
+        }
+      },
+      "support": [],
+      "blobs": [
+        {
+          "x": 80,
+          "y": 20,
+          "color": "#213261",
+          "name": "kelpie",
+          "size": 64
+        },
+        {
+          "x": 25,
+          "y": 42,
+          "color": "#586C7C",
+          "name": "loch",
+          "size": 58
+        },
+        {
+          "x": 68,
+          "y": 82,
+          "color": "#8FA1B0",
+          "name": "firth",
+          "size": 56
+        }
+      ]
+    },
+    {
+      "id": "old-town",
+      "name": "Old Town",
+      "source": "Sunlit Old Town stone, gilded crests on the Royal Mile and the brand's shed browns",
+      "base": "#E6E5D6",
+      "colors": {
+        "light": {
+          "name": "cairngorm",
+          "token": "--edinburgh-cairngorm",
+          "hex": "#E6E5D6",
+          "note": "Pale cream (the Cairngorms under snow)",
+          "from": "crozier, as the posts"
+        },
+        "shadow": {
+          "name": "coo",
+          "token": "--edinburgh-coo",
+          "hex": "#945B0E",
+          "note": "Brand oak (shed outline): a Highland coo's coat",
+          "from": "brand: oak"
+        },
+        "anchor": {
+          "name": "hogmanay",
+          "token": "--edinburgh-hogmanay",
+          "hex": "#B8860B",
+          "note": "Brand gold (roof): Hogmanay fireworks",
+          "from": "brand: gold"
+        },
+        "highlight": {
+          "name": "lothian",
+          "token": "--edinburgh-lothian",
+          "hex": "#D4AF60",
+          "note": "Brand straw (shed walls): Lothian barley fields",
+          "from": "brand: straw"
+        },
+        "accent": {
+          "name": "gorse",
+          "token": "--edinburgh-gorse",
+          "hex": "#C99A1A",
+          "note": "The posts' gold, saturated: gorse in flower on Arthur's Seat",
+          "from": "accent"
+        }
+      },
+      "support": [],
+      "blobs": [
+        {
+          "x": 75,
+          "y": 80,
+          "color": "#945B0E",
+          "name": "coo",
+          "size": 58
+        },
+        {
+          "x": 85,
+          "y": 22,
+          "color": "#B8860B",
+          "name": "hogmanay",
+          "size": 62
+        },
+        {
+          "x": 25,
+          "y": 30,
+          "color": "#D4AF60",
+          "name": "lothian",
+          "size": 55
+        }
+      ]
+    },
+    {
+      "id": "salisbury-crags",
+      "name": "Salisbury Crags",
+      "source": "Red-brown rock face of the Crags, the Radical Road and the brand's terracotta and pink",
+      "base": "#D9BDBA",
+      "colors": {
+        "light": {
+          "name": "unicorn",
+          "token": "--edinburgh-unicorn",
+          "hex": "#D9BDBA",
+          "note": "Brand field pink: Scotland's unicorn",
+          "from": "brand: blush"
+        },
+        "shadow": {
+          "name": "craigleith",
+          "token": "--edinburgh-craigleith",
+          "hex": "#663826",
+          "note": "Dark stone (Craigleith Quarry)",
+          "from": "crozier"
+        },
+        "anchor": {
+          "name": "hutton",
+          "token": "--edinburgh-hutton",
+          "hex": "#A8684B",
+          "note": "Red-brown rock face (Hutton's Section on the Crags)",
+          "from": "crozier"
+        },
+        "highlight": {
+          "name": "portobello",
+          "token": "--edinburgh-portobello",
+          "hex": "#BF9580",
+          "note": "Brand field terracotta: Portobello's brick promenade",
+          "from": "brand: rust"
+        },
+        "accent": {
+          "name": "lothians",
+          "token": "--edinburgh-lothians",
+          "hex": "#9E2A2B",
+          "note": "Oxblood: red Lothian brick and pantiles",
+          "from": "accent"
+        }
+      },
+      "support": [],
+      "blobs": [
+        {
+          "x": 78,
+          "y": 72,
+          "color": "#663826",
+          "name": "craigleith",
+          "size": 60
+        },
+        {
+          "x": 22,
+          "y": 28,
+          "color": "#A8684B",
+          "name": "hutton",
+          "size": 60
+        },
+        {
+          "x": 65,
+          "y": 24,
+          "color": "#BF9580",
+          "name": "portobello",
+          "size": 56
+        }
+      ]
+    },
+    {
+      "id": "new-town",
+      "name": "New Town",
+      "source": "Georgian sandstone terraces, harled walls, chimney smoke over Queen Street",
+      "base": "#F4F4F0",
+      "colors": {
+        "light": {
+          "name": "harl",
+          "token": "--edinburgh-harl",
+          "hex": "#F4F4F0",
+          "note": "Brand tint: cards, button text (lime harling)",
+          "from": "brand: chalk"
+        },
+        "shadow": {
+          "name": "greyfriars",
+          "token": "--edinburgh-greyfriars",
+          "hex": "#3E3B34",
+          "note": "Dark smoke-grey stone (Greyfriars Kirkyard)",
+          "from": "crozier"
+        },
+        "anchor": {
+          "name": "munro",
+          "token": "--edinburgh-munro",
+          "hex": "#7D6D52",
+          "note": "Weathered brown of a Munro's slopes",
+          "from": "crozier, as the posts"
+        },
+        "highlight": {
+          "name": "sandstone",
+          "token": "--edinburgh-sandstone",
+          "hex": "#C2BEA6",
+          "note": "Sunlit New Town sandstone",
+          "from": "crozier, as the posts"
+        },
+        "accent": {
+          "name": "heather",
+          "token": "--edinburgh-heather",
+          "hex": "#7A63B0",
+          "note": "Heather on the hills (the psych posts' lavender)",
+          "from": "accent"
+        }
+      },
+      "support": [],
+      "blobs": [
+        {
+          "x": 20,
+          "y": 25,
+          "color": "#3E3B34",
+          "name": "greyfriars",
+          "size": 60
+        },
+        {
+          "x": 76,
+          "y": 65,
+          "color": "#7D6D52",
+          "name": "munro",
+          "size": 60
+        },
+        {
+          "x": 50,
+          "y": 85,
+          "color": "#C2BEA6",
+          "name": "sandstone",
+          "size": 55
+        }
+      ]
+    }
+  ]
+}

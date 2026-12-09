@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AISHED background</title>
+  <meta name="theme-color" content="#D2D2D2">
+  <link rel="icon" href="../assets/logo/shed-icon.png" type="image/png">
+  <link rel="stylesheet" href="../css/palette.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <!-- Just the page background: the grey ground, the live blob field
+       (js/field.js) and the grain layer, with no text or paintings. -->
+  <style>
+    body { min-height: 100vh; }
+  </style>
+</head>
+<body>
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
+  <svg class="grain" aria-hidden="true" focusable="false">
+    <filter id="grain-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-noise)"/>
+  </svg>
+  <script src="../js/field.js" defer></script>
+</body>
+</html>
