@@ -93,6 +93,23 @@
     a.rel = 'noopener';
   });
 
+  // "Add to calendar" is a webcal:// link, which only Apple devices handle
+  // out of the box. Elsewhere it opens Google Calendar's "Add this calendar?"
+  // page instead, and the click also copies the .ics address (js/copy.js)
+  // for anyone who uses Outlook or another app.
+  const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  if (!apple) {
+    root.querySelectorAll('a[href^="webcal:"]').forEach((a) => {
+      const ics = a.getAttribute('href').replace(/^webcal:/, 'https:');
+      const id = decodeURIComponent(ics.split('/ical/')[1].split('/')[0]);
+      a.href = `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(id)}`;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.dataset.copy = ics;
+      a.dataset.copyMessage = 'Copied calendar link';
+    });
+  }
+
   // Listing the dates needs both the calendar ID and an API key; without
   // them the placeholder stays.
   if (!list || !calendarId || !apiKey) return;

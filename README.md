@@ -85,7 +85,7 @@ The events page (`events.html`) shows Google's own embed of the hub's public Goo
 
 The home page has no calendar of its own. Its Events section lists the regular formats and one-off events as cards written by hand, followed by "Add to calendar" and "See all events", a link to the events page.
 
-"Add to calendar" is a `webcal://` link to the calendar's public iCal feed, so it subscribes in Apple Calendar, Outlook and most calendar apps. The events page also has "Open in Google Calendar", which opens Google Calendar ready to add it. `js/events.js` sets that link to open in a new tab. (It can also draw a dated list from the Google Calendar API into an `.agenda` list inside `#calendar`, given a `data-api-key`, but no page uses that now.)
+"Add to calendar" is a `webcal://` link to the calendar's public iCal feed. Only Apple devices handle that out of the box, so on every other device `js/events.js` points it to Google Calendar's "Add this calendar?" page in a new tab, and `js/copy.js` copies the feed's address on click and shows "Copied calendar link", for Outlook and other apps. Email links work the same way: they open the mail app and also copy the address. The events page also has "Open in Google Calendar", which opens Google Calendar ready to add it. `js/events.js` sets that link to open in a new tab. (It can also draw a dated list from the Google Calendar API into an `.agenda` list inside `#calendar`, given a `data-api-key`, but no page uses that now.)
 
 ## Before launch
 
