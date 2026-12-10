@@ -47,16 +47,14 @@
         <a href="team.html">Team</a>
         <a href="events.html" aria-current="page">Events</a>
         <a href="projects.html">Projects</a>
-        <a class="btn btn--forest" href="https://discord.gg/aYUVxYRX5Q"><span class="nav__wide">Become a Member</span><span class="nav__narrow">Join Us</span></a>
+        <a class="btn btn--forest" href="https://discord.gg/aYUVxYRX5Q">Join our Discord</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="page-hero" data-field="loch kelpie loch firth kelpie loch">
-      <!-- No glow of its own: the Upcoming Events glow just below covers the
-           title too, and two overlapping pairs build up too light. -->
-      <div class="wrap column page-hero__body">
+      <div class="wrap column page-hero__body glow glow--faint">
         <h1>Events</h1>
       </div>
     </section>
@@ -65,33 +63,27 @@
          Google Calendar (js/events.js), then the regular formats. -->
     <section class="band band--page" id="upcoming" data-field="loch kelpie loch firth kelpie loch">
       <div class="wrap column">
-        <div class="section-head glow glow--faint">
+        <div class="section-head glow glow--faint glow--flip">
           <h2>Upcoming Events</h2>
           <p class="section-head__lede">We run a range of regular events including discussion groups, seminars, and courses.</p>
         </div>
 
-        <!-- Google Calendar (js/events.js). The calendar ID alone gives the two
-             links below; listing the dates on the page also needs a browser API
-             key restricted to this site (see README "Events calendar"). Until
-             then, the placeholder below stays. -->
+        <!-- Google Calendar. This page shows Google's embed; js/events.js only
+             sets the two links below to open in a new tab. (The home page's
+             dated list is the one that needs an API key, see README.) -->
         <div class="calendar" id="calendar"
              data-calendar-id="618bbcf698f91585f2ddc6b63d0be8581ad29076729401bb8e87809a44d62164@group.calendar.google.com"
              data-api-key=""
              data-max-events="6"
              data-timezone="Europe/London">
-          <ol class="agenda panel" aria-live="polite">
-            <li class="agenda__placeholder">
-              <div class="ghost" aria-hidden="true">
-                <div class="ghost__row"><span class="ghost__date"></span><span class="ghost__lines"><span></span><span></span></span></div>
-                <div class="ghost__row"><span class="ghost__date"></span><span class="ghost__lines"><span></span><span></span></span></div>
-                <div class="ghost__row"><span class="ghost__date"></span><span class="ghost__lines"><span></span><span></span></span></div>
-              </div>
-              <p class="agenda__note">Upcoming dates will appear here soon. In the meantime, see them all in our <a data-cal-link="full" href="https://calendar.google.com/calendar/embed?src=618bbcf698f91585f2ddc6b63d0be8581ad29076729401bb8e87809a44d62164%40group.calendar.google.com&amp;ctz=Europe%2FLondon">Google Calendar</a>.</p>
-            </li>
-          </ol>
+          <!-- Google's own calendar embed, which needs no API key. -->
+          <div class="calendar__embed panel">
+            <iframe src="https://calendar.google.com/calendar/embed?src=618bbcf698f91585f2ddc6b63d0be8581ad29076729401bb8e87809a44d62164%40group.calendar.google.com&amp;ctz=Europe%2FLondon"
+                    title="AI Safety Hub Edinburgh events calendar" loading="lazy"></iframe>
+          </div>
           <div class="calendar__actions">
-            <a class="btn btn--ghost" data-cal-link="subscribe" href="https://calendar.google.com/calendar/render?cid=618bbcf698f91585f2ddc6b63d0be8581ad29076729401bb8e87809a44d62164%40group.calendar.google.com">Add to Google Calendar</a>
-            <a class="text-link" data-cal-link="full" href="https://calendar.google.com/calendar/embed?src=618bbcf698f91585f2ddc6b63d0be8581ad29076729401bb8e87809a44d62164%40group.calendar.google.com&amp;ctz=Europe%2FLondon">Open the full calendar</a>
+            <a class="btn btn--ghost" href="webcal://calendar.google.com/calendar/ical/618bbcf698f91585f2ddc6b63d0be8581ad29076729401bb8e87809a44d62164%40group.calendar.google.com/public/basic.ics">Add to calendar</a>
+            <a class="text-link" data-cal-link="subscribe" href="https://calendar.google.com/calendar/render?cid=618bbcf698f91585f2ddc6b63d0be8581ad29076729401bb8e87809a44d62164%40group.calendar.google.com">Open in Google Calendar</a>
           </div>
         </div>
       </div>
@@ -105,7 +97,7 @@
         <div class="stack">
           <article class="event panel">
             <h3>Discussion Group</h3>
-            <p>Each week we cover a new topic in AI safety. To find out more about this week’s topic, follow us on <a href="https://www.instagram.com/ai.shed/">Instagram</a> or join us on <a href="https://discord.gg/aYUVxYRX5Q">Discord</a>!</p>
+            <p>Each week we cover a new topic in AI safety. To find out this week’s topic and readings, <a href="https://discord.gg/aYUVxYRX5Q">join our Discord</a>!</p>
             <ul class="event__meta">
               <li>Every Thursday</li>
               <li>18:30</li>
@@ -114,7 +106,7 @@
           </article>
           <article class="event panel">
             <h3>Introductory Courses</h3>
-            <p>We run in-person introductory courses on both <a href="https://bluedot.org/courses/technical-ai-safety/1/1">Technical AI Safety</a> and <a href="https://bluedot.org/courses/ai-governance/1/1">AI Governance</a> every semester. For more information about joining the upcoming Winter 2027 cohort, please <a href="mailto:info@aished.org">email us</a>!</p>
+            <p>We run in-person introductory courses on both <a href="https://bluedot.org/courses/technical-ai-safety/1/1">Technical AI Safety</a> and <a href="https://bluedot.org/courses/ai-governance/1/1">AI Governance</a> every semester. For more information about joining the upcoming Winter 2027 cohort, please <a href="mailto:info@aished.org?subject=Winter%202027%20course">email us</a>!</p>
           </article>
         </div>
       </div>
@@ -124,7 +116,7 @@
          projects (js/gallery.js). -->
     <section class="band band--projects" id="past-events" data-field="loch kelpie loch firth kelpie loch">
       <div class="wrap column">
-        <div class="section-head glow glow--faint">
+        <div class="section-head glow glow--faint glow--flip">
           <h2>Past Events</h2>
           <p class="section-head__lede">Speakers we have hosted.</p>
         </div>
@@ -235,10 +227,10 @@
   <footer class="site-footer" id="join" data-field="loch kelpie loch firth kelpie loch">
     <div class="wrap site-footer__inner">
       <ul class="footer-links" aria-label="Join us">
-        <li class="footer-links__primary"><a class="btn btn--forest" href="https://discord.gg/aYUVxYRX5Q">Join our Discord</a></li>
-        <li><a href="mailto:info@aished.org">Email us</a></li>
+        <li class="footer-links__primary"><a class="btn btn--forest" href="https://discord.gg/aYUVxYRX5Q"><span class="label-long">Join our Discord</span><span class="label-short">Discord</span></a></li>
+        <li><a href="mailto:info@aished.org"><span class="label-long">Email us</span><span class="label-short">Email</span></a></li>
         <li><a href="https://www.instagram.com/ai.shed/">Instagram</a></li>
-        <li><a href="https://airtable.com/app914QykXPFdsUMo/pagAwXLyWtlGmVQ1O/form">Newsletter</a></li>
+        <li><a href="https://airtable.com/app914QykXPFdsUMo/pagAwXLyWtlGmVQ1O/form"><span class="label-long">Get the newsletter</span><span class="label-short">Newsletter</span></a></li>
       </ul>
       <p class="credits">Painting: James Guthrie, <cite>Oban</cite>, 1893 · Public domain</p>
     </div>

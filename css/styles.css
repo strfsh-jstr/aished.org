@@ -220,6 +220,7 @@ p { margin: 0; }
 .page-painting--top img {
   height: max(77.15vw, 900px);  /* 790/1024 of the width */
   object-fit: cover; object-position: center top;
+  filter: saturate(0.85) contrast(0.85) brightness(1);  /* a touch lighter than the bottom painting */
 }
 .page-painting--bottom {
   bottom: 0;
@@ -307,19 +308,19 @@ main { overflow-x: clip; }
   gap: 12px 24px; padding-block: 18px;
 }
 .brand {
-  display: flex; align-items: center; gap: 12px;
+  display: flex; align-items: center; gap: 6px;  /* tight: the eaves already add ~3px of air before the wall */
   text-decoration: none;
   font-family: var(--font-wordmark); font-weight: 700; font-size: var(--fs-heading); letter-spacing: 0.02em;
 }
-.brand svg { height: 1.1em; width: auto; fill: currentColor; }  /* about the height of the wordmark */
+.brand svg { height: 1em; width: auto; fill: currentColor; }  /* about the height of the wordmark */
+/* Optical centring: the shed's mass sits low (light roof, heavy body), so
+   centred maths looks low. Lift it so its centre of mass meets the middle of
+   the capitals (the font's line box is already centred on them). */
+.brand svg { transform: translateY(-0.1em); }
 .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 28px; font-weight: 700; font-size: var(--fs-body); }
 .nav a:not(.btn) { text-decoration: none; padding-block: 10px; }
 .nav a:not(.btn):hover, .nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }
 .nav .btn { min-height: 44px; padding: 9px 18px; }
-
-/* The last link reads "Become a Member" as a button, "Join Us" in the
-   phone menu. */
-.nav__narrow { display: none; }
 
 /* Menu button: phones only (see Narrow screens) */
 .nav-toggle { display: none; }
@@ -331,24 +332,32 @@ main { overflow-x: clip; }
 cite { font-style: italic; }
 
 /* ---------- Floating glows ----------
-   Behind each block of text that sits over a painting, two round glows
-   float on their own slow loops, light grey behind black text. Glows are
-   used only where black text would otherwise be too dark to read; the white
-   footer text has none. The two are deliberately unequal: a big one
+   Behind every block of content text that is not in a card (titles, section
+   heads, the hero), two round glows float on their own slow loops, light
+   behind black text. Cards have their own backgrounds; the white footer text
+   has none. The two are deliberately unequal: a big one
    (--glow-a) and a small one (--glow-b), each pushed off-centre to its own
-   side by --a-x/--a-y and --b-x/--b-y, and each slowly grows and shrinks. */
+   side by --a-x/--a-y and --b-x/--b-y, and each slowly grows and shrinks.
+   They sit at the two ends of the block: the big one near the top (--a-at),
+   the small one near the bottom (--b-at), as shares of the block's height,
+   so a longer passage spreads them further apart and a short heading keeps
+   them close. */
 .glow {
   position: relative; isolation: isolate;
   --glow-a: min(780px, 120vw); --glow-b: min(420px, 75vw);
   --a-x: 0px; --a-y: 0px; --b-x: 0px; --b-y: 0px;
+  --a-at: 15%; --b-at: 88%;
+  --dir: 1;  /* 1: big glow on the left; -1: mirrored (.glow--flip) */
 }
+/* Down each page the blocks alternate sides: every second one is mirrored. */
+.glow--flip { --dir: -1; }
 /* Inner pages stack their glows closer together. Without isolation each glow
    drops behind everything in <main>, so no glow covers the heading above it. */
 .subpage .glow { isolation: auto; }
 .glow::before, .glow::after {
   content: "";
   position: absolute;
-  left: calc(50% + var(--x)); top: calc(50% + var(--y));
+  left: calc(50% + var(--x) * var(--dir)); top: calc(var(--at) + var(--y));
   width: var(--size); aspect-ratio: 1;
   margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
   border-radius: 50%;
@@ -358,23 +367,23 @@ cite { font-style: italic; }
     rgba(var(--glow), 0.58) 0%, rgba(var(--glow), 0.52) 58%,
     rgba(var(--glow), 0.3) 80%, rgba(var(--glow), 0) 100%);
 }
-.glow::before { --size: var(--glow-a); --x: var(--a-x); --y: var(--a-y); animation: glow-orbit-a 19s ease-in-out infinite; }
-.glow::after  { --size: var(--glow-b); --x: var(--b-x); --y: var(--b-y); animation: glow-orbit-b 23s ease-in-out infinite; }
+.glow::before { --size: var(--glow-a); --x: var(--a-x); --y: var(--a-y); --at: var(--a-at); animation: glow-orbit-a 19s ease-in-out infinite; }
+.glow::after  { --size: var(--glow-b); --x: var(--b-x); --y: var(--b-y); --at: var(--b-at); animation: glow-orbit-b 23s ease-in-out infinite; }
 /* Every glow uses the lighter strength; the smaller of each pair is the fainter one. */
 .glow::before { opacity: 0.8; }
 .glow::after  { opacity: 0.5; }
 
-/* Hero: a large glow up and to the left, a small one low on the right. */
+/* Hero: a large glow at the top on the left, a small one at the bottom on the right. */
 .hero__text.glow {
-  --glow-a: min(1000px, 145vw); --a-x: -8vw;  --a-y: -50px;
-  --glow-b: min(440px, 80vw);   --b-x: 21vw;  --b-y: 150px;
+  --glow-a: min(1000px, 145vw); --a-x: -8vw;  --a-y: -20px;
+  --glow-b: min(440px, 80vw);   --b-x: 21vw;  --b-y: 20px;
 }
 
 /* Projects and inner pages: a smaller pair under the heading, over the
    painting's clouds. */
 .glow--faint {
-  --glow-a: min(720px, 110vw); --a-x: -6vw; --a-y: 10px;
-  --glow-b: min(320px, 60vw);  --b-x: 14vw; --b-y: 40px;
+  --glow-a: min(720px, 110vw); --a-x: -6vw; --a-y: 0px;
+  --glow-b: min(320px, 60vw);  --b-x: 14vw; --b-y: 10px;
 }
 
 /* Content always sits above the glows. A glow box paints at the base level
@@ -521,6 +530,9 @@ body.subpage main { flex: 1; }
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
 }
 .agenda__link { font-weight: 700; white-space: nowrap; padding-block: 8px; }
+/* Google's calendar embed (events page): full column width, not a fixed 800px. */
+.calendar__embed { width: 100%; padding: 0; overflow: hidden; }
+.calendar__embed iframe { display: block; width: 100%; height: 600px; border: 0; }
 .calendar__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px; }
 
 /* Placeholder, until the dates can load: three faint rows shaped like
@@ -540,6 +552,7 @@ body.subpage main { flex: 1; }
 
 /* Regular events: stacked, each in a panel like the About box. */
 .stack { display: flex; flex-direction: column; gap: 20px; }
+.stack + .calendar__actions { margin-top: 32px; }
 .event {
   display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
   padding: clamp(24px, 4vw, 40px);
@@ -668,7 +681,7 @@ body.subpage main { flex: 1; }
   .nav-toggle[aria-expanded="true"] .nav-toggle__bars::after  { transform: translateY(-7px) rotate(-45deg); }
 
   /* A small frosted panel under the menu button (like .panel), right-aligned,
-     with plain links: "Join Us" is a link here, not a button. */
+     with plain links: "Join our Discord" is a link here, not a button. */
   .nav {
     display: none;
     position: absolute; top: calc(100% - 6px); right: var(--gutter);
@@ -694,8 +707,6 @@ body.subpage main { flex: 1; }
     opacity: 0.45;
   }
   .nav.is-open { display: flex; }
-  .nav__wide { display: none; }
-  .nav__narrow { display: inline; }
   .nav a:not(.btn) { padding-block: 9px; }
   .nav .btn, .nav .btn:hover {
     min-height: 0; padding: 9px 0;
@@ -728,6 +739,15 @@ body.subpage main { flex: 1; }
 @media (max-width: 400px) {
   .footer-links { column-gap: 16px; }
 }
+/* Footer labels: "Email us" and "Get the newsletter" need about 404px for
+   the three links on one line, so narrower screens show just the nouns
+   (Discord, Email, Instagram, Newsletter). The Discord button keeps its own
+   row: all four on one line would need about 438px. */
+.label-short { display: none; }
+@media (max-width: 420px) {
+  .label-long { display: none; }
+  .label-short { display: inline; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -737,3 +757,12 @@ body.subpage main { flex: 1; }
   .gallery__track { scroll-behavior: auto; }
   .gallery.is-near .slide::before { background-image: var(--thing-still); }
 }
+
+/* ---------- Test page: no grain ----------
+   data-grain="off" on <html> (index-test.html) drops every grain texture:
+   on the paintings, in the panels and in the phone menu. (Its page-wide grain
+   layer is simply left out of the HTML.) */
+[data-grain="off"] .page-painting::after,
+[data-grain="off"] .page-painting__layer::after,
+[data-grain="off"] .panel::after,
+[data-grain="off"] .nav::after { content: none; }

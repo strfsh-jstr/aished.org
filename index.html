@@ -53,7 +53,7 @@
         <a href="team.html">Team</a>
         <a href="events.html">Events</a>
         <a href="projects.html">Projects</a>
-        <a class="btn btn--forest" href="https://discord.gg/aYUVxYRX5Q"><span class="nav__wide">Become a Member</span><span class="nav__narrow">Join Us</span></a>
+        <a class="btn btn--forest" href="https://discord.gg/aYUVxYRX5Q">Join our Discord</a>
       </nav>
     </div>
   </header>
@@ -71,7 +71,7 @@
           <p class="lede">AISHEd is a community dedicated to steering AI development to benefit society’s long-term future and ensure human flourishing.</p>
           <div class="actions">
             <a class="btn btn--forest" href="#events">See what’s on</a>
-            <a class="btn btn--ghost" href="https://discord.gg/aYUVxYRX5Q">Join the Discord</a>
+            <a class="btn btn--ghost" href="https://airtable.com/app914QykXPFdsUMo/pagAwXLyWtlGmVQ1O/form">Get the newsletter</a>
           </div>
         </div>
       </div>
@@ -95,50 +95,17 @@
       </div>
     </section>
 
-    <!-- 3. What's on: dated events from Google Calendar, then the regular formats -->
+    <!-- 3. Events: the regular formats and one-off events, then the calendar links -->
     <section class="band" id="events" data-field="moss tartan tartan braid tartan moss">
       <div class="wrap column">
-        <div class="section-head">
-          <h2>Upcoming Events</h2>
+        <div class="section-head glow glow--faint glow--flip">
+          <h2>Events</h2>
           <p class="section-head__lede">We run a range of regular events including discussion groups, seminars, and courses.</p>
-        </div>
-
-        <!-- Google Calendar (js/events.js). The calendar ID alone gives the two
-             links below; listing the dates on the page also needs a browser API
-             key restricted to this site (see README "Events calendar"). Until
-             then, the placeholder below stays. -->
-        <div class="calendar" id="calendar"
-             data-calendar-id="618bbcf698f91585f2ddc6b63d0be8581ad29076729401bb8e87809a44d62164@group.calendar.google.com"
-             data-api-key=""
-             data-max-events="6"
-             data-timezone="Europe/London">
-          <ol class="agenda panel" aria-live="polite">
-            <li class="agenda__placeholder">
-              <div class="ghost" aria-hidden="true">
-                <div class="ghost__row"><span class="ghost__date"></span><span class="ghost__lines"><span></span><span></span></span></div>
-                <div class="ghost__row"><span class="ghost__date"></span><span class="ghost__lines"><span></span><span></span></span></div>
-                <div class="ghost__row"><span class="ghost__date"></span><span class="ghost__lines"><span></span><span></span></span></div>
-              </div>
-              <p class="agenda__note">Upcoming dates will appear here soon. In the meantime, see them all in our <a data-cal-link="full" href="https://calendar.google.com/calendar/embed?src=618bbcf698f91585f2ddc6b63d0be8581ad29076729401bb8e87809a44d62164%40group.calendar.google.com&amp;ctz=Europe%2FLondon">Google Calendar</a>.</p>
-            </li>
-          </ol>
-          <div class="calendar__actions">
-            <a class="btn btn--ghost" data-cal-link="subscribe" href="https://calendar.google.com/calendar/render?cid=618bbcf698f91585f2ddc6b63d0be8581ad29076729401bb8e87809a44d62164%40group.calendar.google.com">Add to Google Calendar</a>
-            <a class="text-link" data-cal-link="full" href="https://calendar.google.com/calendar/embed?src=618bbcf698f91585f2ddc6b63d0be8581ad29076729401bb8e87809a44d62164%40group.calendar.google.com&amp;ctz=Europe%2FLondon">Open the full calendar</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" id="weekly" data-field="moss tartan tartan braid tartan moss">
-      <div class="wrap column">
-        <div class="section-head">
-          <h2>Weekly Events</h2>
         </div>
         <div class="stack">
           <article class="event panel">
             <h3>Discussion Group</h3>
-            <p>Each week we cover a new topic in AI safety. To find out more about this week’s topic, follow us on <a href="https://www.instagram.com/ai.shed/">Instagram</a> or join us on <a href="https://discord.gg/aYUVxYRX5Q">Discord</a>!</p>
+            <p>Each week we cover a new topic in AI safety. To find out this week’s topic and readings, <a href="https://discord.gg/aYUVxYRX5Q">join our Discord</a>!</p>
             <ul class="event__meta">
               <li>Every Thursday</li>
               <li>18:30</li>
@@ -147,8 +114,15 @@
           </article>
           <article class="event panel">
             <h3>Introductory Courses</h3>
-            <p>We run in-person introductory courses on both <a href="https://bluedot.org/courses/technical-ai-safety/1/1">Technical AI Safety</a> and <a href="https://bluedot.org/courses/ai-governance/1/1">AI Governance</a> every semester. For more information about joining the upcoming Winter 2027 cohort, please <a href="mailto:info@aished.org">email us</a>!</p>
+            <p>We run in-person introductory courses on both <a href="https://bluedot.org/courses/technical-ai-safety/1/1">Technical AI Safety</a> and <a href="https://bluedot.org/courses/ai-governance/1/1">AI Governance</a> every semester. For more information about joining the upcoming Winter 2027 cohort, please <a href="mailto:info@aished.org?subject=Winter%202027%20course">email us</a>!</p>
           </article>
+          <!-- One-off events: add an <article class="event panel"> card here. -->
+        </div>
+
+        <!-- js/events.js sets these links to open in a new tab. -->
+        <div class="calendar__actions" id="calendar">
+          <a class="btn btn--ghost" href="webcal://calendar.google.com/calendar/ical/618bbcf698f91585f2ddc6b63d0be8581ad29076729401bb8e87809a44d62164%40group.calendar.google.com/public/basic.ics">Add to calendar</a>
+          <a class="text-link" href="events.html">See all events</a>
         </div>
       </div>
     </section>
@@ -201,10 +175,10 @@
   <footer class="site-footer" id="join" data-field="tartan tartan moss braid tartan moss">
     <div class="wrap site-footer__inner">
       <ul class="footer-links" aria-label="Join us">
-        <li class="footer-links__primary"><a class="btn btn--forest" href="https://discord.gg/aYUVxYRX5Q">Join our Discord</a></li>
-        <li><a href="mailto:info@aished.org">Email us</a></li>
+        <li class="footer-links__primary"><a class="btn btn--forest" href="https://discord.gg/aYUVxYRX5Q"><span class="label-long">Join our Discord</span><span class="label-short">Discord</span></a></li>
+        <li><a href="mailto:info@aished.org"><span class="label-long">Email us</span><span class="label-short">Email</span></a></li>
         <li><a href="https://www.instagram.com/ai.shed/">Instagram</a></li>
-        <li><a href="https://airtable.com/app914QykXPFdsUMo/pagAwXLyWtlGmVQ1O/form">Newsletter</a></li>
+        <li><a href="https://airtable.com/app914QykXPFdsUMo/pagAwXLyWtlGmVQ1O/form"><span class="label-long">Get the newsletter</span><span class="label-short">Newsletter</span></a></li>
       </ul>
       <p class="credits">Paintings: William Crozier, <cite>Edinburgh (from Salisbury Crags)</cite>, c. 1927 · Peter Graham, <cite>Wandering Shadows</cite>, 1878 · Both public domain</p>
     </div>

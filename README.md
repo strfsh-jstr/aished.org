@@ -35,7 +35,7 @@ To view it locally, open `index.html` in a browser, or run `python3 -m http.serv
 - `team.html`: the team (from `content/team.md`).
 - `events.html` and `projects.html`: for now just the page title; their content is still on the home page.
 
-The nav bar links to the three inner pages, plus the green "Become a Member" button, which links to the Discord. The inner pages have the same live background and grain as the home page but no paintings, a large page title set like the home page's, and the same four footer links in black. The header and footer are copied into each page (there is no build step), so change them in all four files.
+The nav bar links to the three inner pages, plus the green "Join our Discord" button, which links to the Discord. The inner pages have the same live background and grain as the home page but no paintings, a large page title set like the home page's, and the same four footer links in black. The header and footer are copied into each page (there is no build step), so change them in all four files.
 
 ## Home page layout
 
@@ -43,11 +43,11 @@ Everything below the hero lines up on one **centre column** (`--column`, 760px, 
 
 1. **Hero:** the name on one line (it scales with the screen width), the description on two lines (on laptops and up), two buttons.
 2. **About:** one left-aligned panel from "Rapid advances…" to the note about the School of Informatics, with the three goals as a short list.
-3. **Upcoming events:** the Google Calendar panel, the "Add to Google Calendar" and "Open the full calendar" links, then "Weekly Events": the discussion group and introductory courses stacked, each in a panel.
+3. **Events:** the discussion group, introductory courses and any one-off events stacked, each in a panel, then "Add to calendar" and "See all events".
 4. **Projects:** just above the footer, a gallery of cards that scrolls sideways and snaps to each one (`js/gallery.js`). The first card starts inside the centre column; cards fade out as they pass either side of it. Each card is a panel like the About box, with an animated flyer in its upper part (`assets/flyers/*.webp`; a still first frame, `*-still.webp`, is shown when the visitor has asked for reduced motion). The flyers are lazy loaded: `js/gallery.js` adds `is-near` to the gallery once it is within about a screen of view, and only then does the CSS set the images. Without JavaScript the row still scrolls but shows no flyers, and the arrow buttons only appear with it.
-5. **Footer:** four links in a row (the Discord button, Email us, Instagram, Newsletter), then the painting credits on one line along the bottom (they wrap on phones). On phones the Discord button takes its own row and the other three stay on one line below it.
+5. **Footer:** four links in a row (the Discord button, Email us, Instagram, Get the newsletter; on screens narrower than 420px, just Discord, Email, Instagram, Newsletter), then the painting credits on one line along the bottom (they wrap on phones). On phones the Discord button takes its own row and the other three stay on one line below it.
 
-**Boxes** are the `.panel` style in `css/styles.css`: light, translucent and grainy, after the brand's Instagram posts. They are used for the About box, the calendar, the two weekly events and the project cards.
+**Boxes** are the `.panel` style in `css/styles.css`: light, translucent and grainy, after the brand's Instagram posts. They are used for the About box, the event cards and the project cards.
 
 **Type scale:** five sizes, set once at the top of `css/styles.css`: `--fs-display` (the page title), `--fs-title` (section titles), `--fs-heading` (subheadings and the hero description), `--fs-body` (text, buttons, links) and `--fs-small` (labels, details, notes). Everything uses one of these.
 
@@ -59,21 +59,20 @@ Decided while reworking the site on 8 December 2026. The sections above describe
 
 - **Pages.** The home page holds the hero, About, Upcoming events and Projects. Team has its own page (`team.html`). `events.html` and `projects.html` exist but hold only their titles for now; their content stays on the home page until it's decided what moves.
 - **Inner pages** use the same live background and grain as the home page, without the paintings, and open with a large page title set like the home page's.
-- **Nav bar:** Team, Events, Projects, then a green (forest) "Become a Member" button linking to the Discord. Nav links are body-text size.
-- **Phone menu:** a small, light, see-through panel under the menu icon, right-aligned, with plain links and no dividing lines. "Become a Member" is a green text link there, not a button.
-- **Hero:** the name on one line at every width; the description on two lines on laptops and up; "See what's on" (green) and "Join the Discord" (outlined) buttons.
+- **Nav bar:** Team, Events, Projects, then a green (forest) "Join our Discord" button. Every Discord button on the site uses that label. Nav links are body-text size.
+- **Phone menu:** a small, light, see-through panel under the menu icon, right-aligned, with plain links and no dividing lines. "Join our Discord" is a green text link there, not a button.
+- **Hero:** the name on one line at every width; the description on two lines on laptops and up; "See what's on" (green) and "Get the newsletter" (outlined, the same label as the footer link) buttons.
 - **About:** no visible "About us" heading (screen readers still get one). One left-aligned box runs from "Rapid advances…" to "…School of Informatics". The goals are a tight list with the verb in bold and no numbers.
-- **Upcoming events:** the hub's Google Calendar, with "Add to Google Calendar" and "Open the full calendar" links. Until an API key is added, the list shows a placeholder (faint rows and a link to the full calendar) instead of dates.
-- **Weekly Events** (renamed from "Regular events"): Discussion Group, then Introductory Courses, stacked, each in a box, with the wording from `content/about-us.md`. The discussion group's day, time and place sit under its description, and "Appleton Tower 2.11" links to the map. The two course names link to their BlueDot pages.
+- **Events** (Upcoming and Weekly Events merged): Discussion Group, then Introductory Courses, then any one-off events, stacked, each in a box, with the wording from `content/about-us.md`. The discussion group card points to the Discord for each week's topic and readings; its day, time and place sit under its description, and "Appleton Tower 2.11" links to the map. The two course names link to their BlueDot pages. Under the cards: "Add to calendar" and "See all events" (the events page, which has the full calendar).
 - **Projects:** just above the footer, a sideways-scrolling gallery of cards in the same box style as About. The Crozier palette colours were tried on the cards and dropped. A faint floating glow sits under the heading.
-- **Footer:** the "Join us" heading, the shed logo and name, and the old contact list are gone. It's four links in one row: a green "Join our Discord" button, Email us, Instagram and Newsletter (the Airtable form). On phones the button takes its own row and the other three stay on one line.
+- **Footer:** the "Join us" heading, the shed logo and name, and the old contact list are gone. It's four links in one row: a green "Join our Discord" button, Email us, Instagram and Get the newsletter (the Airtable form). On phones the button takes its own row and the other three stay on one line; below 420px the button reads "Discord" and the three shorten to Email, Instagram and Newsletter so they still fit (they need about 404px at full length; all four on one line would need about 438px).
 - **Painting credits:** one line along the bottom of the home page (wrapping on phones only).
 - **Labels:** the "// …" lines above section headings are gone.
 
 ### Visual system
 
-- **Centre column:** 760px (`--column`). The About box, the calendar and the weekly events share its width; the projects gallery starts at its left edge, and cards fade out as they pass either side of it.
-- **Boxes, used sparingly:** only where they group something (About, the calendar, the two weekly events, the project cards). All use one style, `.panel`: light, see-through, softly blurred and grainy, after the brand's Instagram posts, with a thin light edge and a faint shadow.
+- **Centre column:** 760px (`--column`). The About box and the event cards share its width; the projects gallery starts at its left edge, and cards fade out as they pass either side of it.
+- **Boxes, used sparingly:** only where they group something (About, the event cards, the project cards). All use one style, `.panel`: light, see-through, softly blurred and grainy, after the brand's Instagram posts, with a thin light edge and a faint shadow.
 - **Type scale:** five sizes, used everywhere: display (the page title, 24–76px, scaling with the screen), title (section titles, 30–40px), heading (subheadings and the hero description, 26px), body (18px) and small (15px).
 - **Alignment:** headings and section introductions centred; text in boxes and the team list left-aligned.
 - **Glows:** behind the hero text, and fainter under the Projects heading. Content always sits above them: a glow never covers text, a box or a button.
@@ -82,29 +81,14 @@ Decided while reworking the site on 8 December 2026. The sections above describe
 
 ## Events calendar
 
-`js/events.js` loads the next few events from the hub's public Google Calendar and lists them by date. Repeating events appear as separate dates. The calendar ID is already in `index.html`, so the "Add to Google Calendar" and "Open the full calendar" links work now.
+The events page (`events.html`) shows Google's own embed of the hub's public Google Calendar, which needs no API key. The calendar must be public: in Google Calendar, open its *Settings and sharing* and under *Access permissions* tick *Make available to public* (show all event details).
 
-Listing the dates on the page also needs an API key. Until one is added (or if the calendar can't be reached), the panel shows a placeholder: three faint rows and a note linking to the full calendar.
+The home page has no calendar of its own. Its Events section lists the regular formats and one-off events as cards written by hand, followed by "Add to calendar" and "See all events", a link to the events page.
 
-To connect it:
-
-1. **Make the calendar public.** In Google Calendar, open the calendar's *Settings and sharing*, then under *Access permissions* tick *Make available to public* (show all event details). Under *Integrate calendar*, copy the *Calendar ID* (it looks like `abc123@group.calendar.google.com`).
-2. **Create an API key.** In the Google Cloud console, create a project, enable the *Google Calendar API*, then under *APIs & Services > Credentials* create an API key. Restrict it to *HTTP referrers* (your site's domain, e.g. `https://aished.org/*`) and to the Google Calendar API only. The key appears in the page source, which is normal for public calendars, so these restrictions are what keep it safe.
-3. **Fill them in** on the `#calendar` element in `index.html`:
-
-   ```html
-   <div class="calendar" id="calendar"
-        data-calendar-id="abc123@group.calendar.google.com"
-        data-api-key="AIza..."
-        data-max-events="6"
-        data-timezone="Europe/London">
-   ```
-
-Each event shows its title, time (or "All day"), location and the first two lines of its description, so fill those in on Google Calendar. Descriptions are shown as plain text.
+"Add to calendar" is a `webcal://` link to the calendar's public iCal feed, so it subscribes in Apple Calendar, Outlook and most calendar apps. The events page also has "Open in Google Calendar", which opens Google Calendar ready to add it. `js/events.js` sets that link to open in a new tab. (It can also draw a dated list from the Google Calendar API into an `.agenda` list inside `#calendar`, given a `data-api-key`, but no page uses that now.)
 
 ## Before launch
 
-- **Events calendar:** add an API key (see above).
 - **Paintings:** the Crozier is 1024px wide, which is fine up to laptop size but soft on very large screens. The Graham original (`graham-wandering-shadows.jpg`, 4001px, 4.2 MB) is kept for reference; the page loads `graham-wandering-shadows-2400.jpg`, a 2400px copy (650 KB). If you replace the original, regenerate the copy. Check the image terms of whichever versions you use.
 
 ## The background

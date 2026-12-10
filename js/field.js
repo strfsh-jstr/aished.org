@@ -78,7 +78,9 @@
   // ---- Tuning ------------------------------------------------------------
   const CONFIG = {
     resolution: 0.5,   // canvas pixels per CSS pixel: one canvas pixel is a 2px grain speck
-    noise: 0.2,        // strength of the chromatic speckle over the blobs (0 = none)
+    blobScale: 1.25,   // multiplier on every blob's size (1 = the sizes in ANCHORS)
+    // strength of the chromatic speckle over the blobs (0 = none); data-noise="off" on <html> turns it off (index-test.html)
+    noise: document.documentElement.dataset.noise === 'off' ? 0 : 0.1,
     // strength of the terracotta rims on the blobs (0 = none); the page
     // theme's --field-dapple turns them on or off (css/styles.css)
     dapple: 0.85 * (parseFloat(css.getPropertyValue('--field-dapple')) || 0),
@@ -149,7 +151,7 @@
     };
   }
 
-  const radius = (b) => b.r * S * (W < 700 ? 1.25 : 1);
+  const radius = (b) => b.r * S * CONFIG.blobScale * (W < 700 ? 1.25 : 1);
 
   function resize() {
     W = window.innerWidth;

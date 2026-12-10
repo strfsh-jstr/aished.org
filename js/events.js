@@ -1,12 +1,10 @@
-/* Upcoming events from a public Google Calendar.
+/* Calendar links, and an optional list of upcoming events.
  *
- * Reads the calendar ID and a browser API key from the data- attributes on
- * #calendar in index.html, asks the Google Calendar API for the next few
- * events and draws them as a list. Every value from the calendar is set as
- * text, never as HTML. Until the dates load (no API key yet, or the
- * request fails), the placeholder written in index.html stays: faint rows
- * and a link to the full calendar. The calendar links work without this
- * script; it only sets them to open in a new tab.
+ * Sets the [data-cal-link] links inside #calendar to open in a new tab.
+ * If #calendar also holds an .agenda list and has data-calendar-id and
+ * data-api-key, it asks the Google Calendar API for the next few events and
+ * draws them in that list, every value set as text, never as HTML. No page
+ * uses the list at the moment.
  */
 (() => {
   'use strict';
@@ -97,7 +95,7 @@
 
   // Listing the dates needs both the calendar ID and an API key; without
   // them the placeholder stays.
-  if (!calendarId || !apiKey) return;
+  if (!list || !calendarId || !apiKey) return;
 
   const cid = encodeURIComponent(calendarId);
   const url = new URL(`https://www.googleapis.com/calendar/v3/calendars/${cid}/events`);
