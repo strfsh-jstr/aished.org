@@ -11,12 +11,23 @@
 
 /* ---------- Brand fonts (assets/fonts, all SIL Open Font Licence) ---------- */
 
-/* Open Sauce One Light and Open Sauce Sans Bold are sister faces; they are
-   paired here as one family so <strong> and bold UI text use the bold. */
+/* Open Sauce One (Light, Regular, Medium) and Open Sauce Sans Bold are sister
+   faces; they are paired here as one family so <strong> and bold UI text use
+   the bold. */
 @font-face {
   font-family: "Open Sauce";
   src: url("../assets/fonts/open-sauce.one-light.ttf") format("truetype");
   font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Open Sauce";
+  src: url("../assets/fonts/open-sauce.one-regular.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Open Sauce";
+  src: url("../assets/fonts/open-sauce.one-medium.ttf") format("truetype");
+  font-weight: 500; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "Open Sauce";
@@ -44,9 +55,9 @@
 
   /* Type scale: five fixed sizes, used everywhere. They do not scale with
      the screen; text wraps instead. */
-  --fs-display: 76px;                      /* the page title */
+  --fs-display: 60px;                      /* the page title */
   --fs-title:   40px;                      /* section titles; the day in event dates */
-  --fs-heading: 26px;                      /* subheadings, the hero description */
+  --fs-heading: 26px;                      /* subheadings */
   --fs-body:    18px;                      /* body text, buttons, links */
   --fs-small:   15px;                      /* labels, details, notes, credits */
 
@@ -382,14 +393,28 @@ cite { font-style: italic; }
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(circle closest-side,
-    rgba(var(--glow), 0.58) 0%, rgba(var(--glow), 0.52) 58%,
-    rgba(var(--glow), 0.3) 80%, rgba(var(--glow), 0) 100%);
+    rgba(var(--glow), var(--glow-s0, 0.58)) 0%, rgba(var(--glow), var(--glow-s1, 0.52)) 58%,
+    rgba(var(--glow), var(--glow-s2, 0.3)) 80%, rgba(var(--glow), 0) 100%);
 }
 .glow::before { --size: var(--glow-a); --x: var(--a-x); --y: var(--a-y); --at: var(--a-at); animation: glow-orbit-a 19s ease-in-out infinite; }
 .glow::after  { --size: var(--glow-b); --x: var(--b-x); --y: var(--b-y); --at: var(--b-at); animation: glow-orbit-b 23s ease-in-out infinite; }
 /* Every glow uses the lighter strength; the smaller of each pair is the fainter one. */
 .glow::before { opacity: 0.8; }
 .glow::after  { opacity: 0.5; }
+
+/* Dark glows (the test page: data-text="light" on <html>). Text off the
+   boxes is white, and the glows behind it darken the field with tartan
+   instead of lightening it. They are stronger than the light glows so white
+   text holds about 5:1 near their centres even over the bare grey ground. */
+[data-text="light"] .glow {
+  --ink: var(--on-dark); color: var(--ink);
+  --glow: 78, 95, 37;  /* tartan */
+  --glow-s0: 0.85; --glow-s1: 0.8; --glow-s2: 0.5;
+}
+[data-text="light"] .glow::before { opacity: 1; }
+[data-text="light"] .glow::after  { opacity: 0.8; }
+/* The header (wordmark, logo, nav links and menu button) is white too. */
+[data-text="light"] .site-header { --ink: var(--on-dark); color: var(--ink); }
 
 /* Hero: a large glow at the top on the left, a small one at the bottom on the right. */
 .hero__text.glow {
@@ -448,7 +473,7 @@ cite { font-style: italic; }
 /* The name fits on one line at full width and wraps on narrower screens. */
 .hero h1 { max-width: 100%; }
 /* The description runs to two lines on laptop and desktop screens. */
-.lede { font-size: var(--fs-heading); line-height: 1.4; max-width: 900px; text-wrap: balance; }
+.lede { font-size: 22px; line-height: 1.4; max-width: 900px; text-wrap: balance; }
 .hero .actions { padding-top: 8px; }
 
 /* ---------- Panels: light, translucent and grainy ----------
@@ -482,7 +507,12 @@ cite { font-style: italic; }
   display: flex; flex-direction: column; align-items: center;
   gap: 12px; margin-bottom: 40px;
 }
-.section-head__lede { max-width: var(--measure); text-wrap: balance; }.text-link { font-weight: 700; }
+.section-head__lede { max-width: var(--measure); text-wrap: balance; }
+/* Text that is not on a box (the hero description, section intros and the
+   footer credits) is a step heavier than body text (Regular), so it holds up
+   over the field and the painting. */
+.lede, .section-head__lede, .credits { font-weight: 400; }
+.text-link { font-weight: 700; }
 
 /* ---------- Inner pages (team, events, projects) ----------
    The same live field and grain as the home page, without the paintings.
@@ -732,6 +762,13 @@ body.subpage main { flex: 1; }
     transform: none;
   }
   .nav .btn:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  /* White nav text (test page): the menu panel is tinted tartan instead of
+     frosted white, and the Discord link is white like the others. */
+  [data-text="light"] .nav {
+    background: rgba(78, 95, 37, 0.88);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 20px 40px -30px rgba(0, 0, 0, 0.4);
+  }
+  [data-text="light"] .nav .btn, [data-text="light"] .nav .btn:hover { color: var(--on-dark); }
   /* The painting is short here (77vw); leave most of it clear below the
      nav, so the heading starts over its fading lower edge. */
   .hero__body { padding-top: 36vw; }

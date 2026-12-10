@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB" data-theme="main" data-noise="off" data-grain="off">
+<html lang="en-GB" data-theme="main" data-text="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,9 +28,15 @@
   </div>
 
   <!-- One live gradient field over the painting and the page (drawn by
-       js/field.js). Test page: no grain layer, and no grain anywhere else
-       (data-grain="off" above). -->
+       js/field.js), and one full-screen grain layer on top. Neither repeats per section.
+       Grain strength: opacity on .grain in styles.css; coarseness: baseFrequency. -->
   <canvas class="field" id="field" aria-hidden="true"></canvas>
+  <svg class="grain" aria-hidden="true" focusable="false">
+    <filter id="grain-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-noise)"/>
+  </svg>
 
   <header class="site-header" id="site-header">
     <div class="wrap site-header__inner">
