@@ -23,6 +23,12 @@
   src: url("../assets/fonts/open-sauce.sans-bold.ttf") format("truetype");
   font-weight: 700; font-style: normal; font-display: swap;
 }
+/* Play Bold: the AISHED wordmark only. */
+@font-face {
+  font-family: "Play";
+  src: url("../assets/fonts/Play-Bold.ttf") format("truetype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
 
 :root {
   --ink:       #000;                          /* text: black beats white on every light surface */
@@ -32,7 +38,7 @@
   --hairline:  rgba(0, 0, 0, 0.14);
 
   --font-display: "Open Sauce", system-ui, sans-serif;  /* titles: Open Sauce Sans Bold */
-  --font-wordmark: "Open Sauce", system-ui, sans-serif; /* the AISHED wordmark: Open Sauce One Light */
+  --font-wordmark: "Play", system-ui, sans-serif;       /* the AISHED wordmark: Play Bold */
   --font-body:    "Open Sauce", system-ui, sans-serif;  /* body: light; bold for emphasis */
   --font-label:   "Open Sauce", system-ui, sans-serif;  /* eyebrows, labels, metadata: Open Sauce One Light */
 
@@ -273,6 +279,18 @@ body:has(.page-painting--parallax) .grain { position: fixed; inset: 0 0 auto; he
       animation: parallax-slide linear both;
       animation-timeline: scroll(root block);
     }
+  }
+}
+/* Home: the two paintings drift a little slower than the page (js/drift.js
+   sets --drift, the full distance, and moves them itself where this isn't
+   supported). */
+@keyframes drift-top    { to   { transform: translate3d(0, var(--drift, 0px), 0); } }
+@keyframes drift-bottom { from { transform: translate3d(0, calc(-1 * var(--drift, 0px)), 0); } }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .page-painting--top, .page-painting--bottom { will-change: transform; }
+    .page-painting--top    { animation: drift-top linear both;    animation-timeline: scroll(root block); }
+    .page-painting--bottom { animation: drift-bottom linear both; animation-timeline: scroll(root block); }
   }
 }
 main { overflow-x: clip; }

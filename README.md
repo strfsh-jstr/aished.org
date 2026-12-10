@@ -12,13 +12,14 @@ js/events.js          upcoming events from Google Calendar
 js/nav.js             the phone menu
 js/gallery.js         the projects gallery buttons
 js/parallax.js        the inner pages' slow-scrolling paintings
+js/drift.js           the home page's subtle painting parallax
 assets/logo/          shed-mark.svg (inlined in the header), shed-icon.png (tab icon);
                       the other versions, unused by the site, in bw/, variations/ and the
                       shed-mark-white/-black files
 assets/paintings/     the five paintings the pages load, plus the full-size Graham and
                       Guthrie originals (not loaded)
 assets/flyers/        the animated project flyers and their stills
-assets/fonts/         the brand fonts (Play is kept but unused)
+assets/fonts/         the brand fonts (Play Regular is kept but unused)
 content/              the text the pages are written from: about-us.md, events.md, team.md
 tools/palettes/       build_edinburgh_palettes.py (the single source for every site colour)
                       plus generated presets for posters and slides: .css, .json, .gpl, .svg
@@ -165,6 +166,6 @@ Where the site uses them (each page sets `data-theme` on `<html>`; see Page them
 ## Brand
 
 - **Logo:** the simple shed mark, `assets/logo/shed-mark.svg`, inlined in the header so it takes the text colour. The favicon is `assets/logo/shed-icon.png`, a 256px copy of `variations/shed.png` cropped to the shed.
-- **Type:** the brand fonts, self-hosted from `assets/fonts` (all SIL Open Font Licence). Open Sauce Sans Bold for all titles, bold text, the AISHED wordmark, nav links and buttons; Open Sauce One Light for body text, labels and metadata. The Play files are kept in `assets/fonts` but the site doesn't use them.
+- **Type:** the brand fonts, self-hosted from `assets/fonts` (all SIL Open Font Licence). Play Bold for the AISHED wordmark; Open Sauce Sans Bold for all titles, bold text, nav links and buttons; Open Sauce One Light for body text, labels and metadata. Play Regular is kept in `assets/fonts` but the site doesn't use it.
 - **Layout:** headings and section introductions are centred; text inside boxes, and the team list, is left-aligned. The home page opens with the Crozier painting behind the nav bar and the hub's name and description.
 - **Paintings:** William Crozier, *Edinburgh (from Salisbury Crags)*, c. 1927, and Peter Graham, *Wandering Shadows*, 1878. They are credited on one line along the bottom of the home page.
